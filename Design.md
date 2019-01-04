@@ -2,13 +2,29 @@ Collection of design choices made or to be considered.
 
 ## Game types and classes
 
+Proposed classes:
+
 * Partial information, custom observations: `Game`
 * Full information (state observation) but simultaneous moves: `SimultaneousGame`
   * Partial information simultaneous game is implemented just as Game as there are no significant advantages.
 * Partial information, perfect recall sequence-based observations: `ObservationGame`
 * Full information game (state observation) `CompleteInformationGame`
 
-Note that if `update_state` in a complete information game depends on history, observing state information is not enough!
+Note that if `update_state` in a complete information game depends on history, "observing" state information is generally not enough (e.g. to decide strategy or send to client). Sending the whole situation may be then necessary.
+
+## Minor choices
+
+### History as actions vs. action indices
+
+Indices are more useful and compact while computing. Actions themselves may be better when visualising (e.g. to client side).
+
+In sequential-observation game, the own-action observations are likely better as the actions directly (rather than indices).
+
+### Observations in StateInfo vs Situation
+
+In sequential-observation game, `StateInfo.observations` are only the "new" observations, while `Situation.observations` are the complete observations. In general `Game`, `Situation.observations` are the complete tuple (usually alias of `StateInfo.observations`).
+
+All observations in complete info games may are just `None`.
 
 ## Game specification style
 
@@ -19,7 +35,7 @@ Some variants of `update_state` could accept `Situation` instead of `State`. Whi
 
 Having `Game.state_info()` may be slower (recalculation or caching of some info computed on update) and may not be cleaner. 
 
-### Const state
+### Const state [proposed]
 
 * `Game.initial_state() -> (state, state_info)`
 * `Game.update_state(situation, action) -> (state, state_info)`
