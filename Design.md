@@ -4,13 +4,20 @@ Collection of design choices made or to be considered.
 
 Proposed classes:
 
-* Partial information, custom observations: `Game`
-* Full information (state observation) but simultaneous moves: `SimultaneousGame`
-  * Partial information simultaneous game is implemented just as Game as there are no significant advantages.
-* Partial information, perfect recall sequence-based observations: `ObservationGame`
-* Full information game (state observation) `CompleteInformationGame`
+* `Game` - Abstract base class.
+  * `PartialInformationGame` - Partial information, custom observations (information set IDs).
+    * `ObservationSequenceGame` - Partial information, perfect recall sequence-based observations.
+    * `SimultaneousGame` - One-turn simultaneous game.
+      * `MatrixGame` - Payoff determined by a matrix/`ndarray`.
+  * `PerfectInformationGame` - Full information game (full situation observation).
 
 Note that if `update_state` in a complete information game depends on history, "observing" state information is generally not enough (e.g. to decide strategy or send to client). Sending the whole situation may be then necessary.
+
+Potential classes:
+* `SimultaneousSequentialGame` Full information (state observation) but simultaneous moves: 
+ * Partial information simultaneous game is implemented just as Game as there are no significant advantages.
+* `SymmetricGame` - ?
+
 
 ## Minor choices
 
